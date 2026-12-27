@@ -48,9 +48,11 @@ npm install chrome-launcher
   // Do note, many flags are set by default: https://github.com/GoogleChrome/chrome-launcher/blob/main/src/flags.ts
   chromeFlags: Array<string>;
 
-  // (optional) Additional preferences to be set in Chrome, for example: {'download.default_directory': __dirname}
+  // (optional) Chrome preferences in the same nested shape as Default/Preferences,
+  // for example: {download: {default_directory: __dirname}}
   // See: https://chromium.googlesource.com/chromium/src/+/main/chrome/common/pref_names.cc
-  // Do note, if you set preferences when using your default profile it will overwrite these
+  // In an existing profile, passing 'download' replaces the whole download object on disk,
+  // including any settings you leave out. Other top-level preferences are kept.
   prefs: {[key: string]: Object};
 
   // (optional) Close the Chrome process on SIGINT (`Ctrl-C`) and SIGTERM

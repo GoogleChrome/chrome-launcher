@@ -82,12 +82,12 @@ describe('Launcher', () => {
     const mkdirStub = stub()
     const fs = {...fsMock, rmdir: spy(), readFileSync: readFileStub, writeFileSync: writeFileStub, existsSync: existStub, mkdirSync: mkdirStub };
     const chromeInstance =
-        new Launcher({prefs: {'download.default_directory': '/some/dir'}}, {fs: fs as any});
+        new Launcher({prefs: {download: {default_directory: '/some/dir'}}}, {fs: fs as any});
 
     chromeInstance.prepare();
     assert.equal(
       writeFileStub.getCall(0).args[1],
-      '{"some":"prefs","download.default_directory":"/some/dir"}'
+      '{"some":"prefs","download":{"default_directory":"/some/dir"}}'
     )
   });
 
@@ -98,13 +98,13 @@ describe('Launcher', () => {
     const mkdirStub = stub()
     const fs = {...fsMock, rmdir: spy(), readFileSync: readFileStub, writeFileSync: writeFileStub, existsSync: existStub, mkdirSync: mkdirStub };
     const chromeInstance =
-        new Launcher({prefs: {'download.default_directory': '/some/dir'}}, {fs: fs as any});
+        new Launcher({prefs: {download: {default_directory: '/some/dir'}}}, {fs: fs as any});
 
     chromeInstance.prepare();
     assert.equal(readFileStub.getCalls().length, 0)
     assert.equal(
       writeFileStub.getCall(0).args[1],
-      '{"download.default_directory":"/some/dir"}'
+      '{"download":{"default_directory":"/some/dir"}}'
     )
   });
 
